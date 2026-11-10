@@ -48,7 +48,7 @@ def create_menu(rows, cols, old):
         print("1. Вручную")
         print("2. Автоматически")
         print("3. Назад")
-        ch = input("Выберите пункт: ")
+        ch = input("Выберите пункт: ").strip
         if ch == "1":
             return create_manual(rows, cols)
         elif ch == "2":
@@ -86,13 +86,18 @@ def func_c(m):
 
 
 def func_d(m):
-    m[:, [0, -1]] = m[:, [-1, 0]]
-    print("Массив после перестановки столбцов:")
-    print_matrix(m)
+    m2 = m.copy()
+    m2[:, [0, -1]] = m2[:, [-1, 0]]
+    return m2
 
 
 def func_e(m):
-    print("Функция д пока не готова")
+    mask = np.all(m != 0, axis=1)
+    if not mask.any():
+        print("Нет строк без нулей")
+        return
+    good = m[mask]
+    print("Сумма положительных элементов:", int(good[good > 0].sum()))
 
 
 def functions_menu(m):
@@ -129,7 +134,7 @@ def main():
 
     while True:
         show_menu()
-        choice = input("Выберите пункт: ")
+        choice = input("Выберите пункт: ").strip
         if choice == "1":
             rows, cols = input_size()
             matrix = None
