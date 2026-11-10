@@ -58,6 +58,58 @@ def create_menu(rows, cols, old):
         else:
             print("Нет такого пункта")
 
+
+def print_matrix(m):
+    print(m)
+
+
+def func_a(m):
+    print("Функция а пока не готова")
+
+
+def func_b(m):
+    print("Функция б пока не готова")
+
+
+def func_c(m):
+    print("Функция в пока не готова")
+
+
+def func_d(m):
+    print("Функция г пока не готова")
+
+
+def func_e(m):
+    print("Функция д пока не готова")
+
+
+def functions_menu(m):
+    while True:
+        print()
+        print("--- Функции ---")
+        print("а. Индексы отрицательных элементов")
+        print("б. Элементы, кратные 5, и их индексы")
+        print("в. Количество положительных элементов выше главной диагонали")
+        print("г. Поменять местами первый и последний столбец")
+        print("д. Сумма положительных элементов в строках без нулей")
+        print("е. Назад")
+        ch = input("Выберите пункт (буква или цифра 1-6): ")
+        if ch == "а" or ch == "1":
+            func_a(m)
+        elif ch == "б" or ch == "2":
+            func_b(m)
+        elif ch == "в" or ch == "3":
+            func_c(m)
+        elif ch == "г" or ch == "4":
+            func_d(m)
+        elif ch == "д" or ch == "5":
+            func_e(m)
+        elif ch == "е" or ch == "6":
+            return
+        else:
+            print("Нет такого пункта")
+
+
 def main():
     rows = 0
     cols = 0
@@ -76,9 +128,15 @@ def main():
             else:
                 matrix = create_menu(rows, cols, matrix)
         elif choice == "3":
-            print("Пункт 3 пока не готов")
+            if matrix is None:
+                print("Массив ещё не создан (пункт 2)")
+            else:
+                print_matrix(matrix)
         elif choice == "4":
-            print("Пункт 4 пока не готов")
+            if matrix is None:
+                print("Массив ещё не создан (пункт 2)")
+            else:
+                functions_menu(matrix)
         elif choice == "5":
             print("Программа завершена")
             break
