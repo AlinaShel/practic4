@@ -86,7 +86,9 @@ def func_c(m):
 
 
 def func_d(m):
-    print("Функция г пока не готова")
+    m[:, [0, -1]] = m[:, [-1, 0]]
+    print("Массив после перестановки столбцов:")
+    print_matrix(m)
 
 
 def func_e(m):
