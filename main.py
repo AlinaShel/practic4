@@ -1,3 +1,6 @@
+import numpy as np
+
+
 def show_menu():
     print()
     print("===== ГЛАВНОЕ МЕНЮ =====")
@@ -26,25 +29,61 @@ def input_size():
         print("Ошибка: размеры должны быть больше нуля")
 
 
-rows = 0
-cols = 0
-matrix = []
+def create_manual(rows, cols):
+    m = np.zeros((rows, cols), dtype=int)
+    for i in range(rows):
+        for j in range(cols):
+            m[i, j] = read_int("Элемент [" + str(i) + "][" + str(j) + "]: ")
+    return m
 
-while True:
-    show_menu()
-    choice = input("Выберите пункт: ")
-    if choice == "1":
-        rows, cols = input_size()
-        matrix = None
-        print("Размер задан:", rows, "x", cols)
-    elif choice == "2":
-        print("Пункт 2 пока не готов")
-    elif choice == "3":
-        print("Пункт 3 пока не готов")
-    elif choice == "4":
-        print("Пункт 4 пока не готов")
-    elif choice == "5":
-        print("Программа завершена")
-        break
-    else:
-        print("Нет такого пункта, попробуйте ещё раз")
+
+def create_auto(rows, cols):
+    return np.random.randint(0, 101, size=(rows, cols))
+
+
+def create_menu(rows, cols, old):
+    while True:
+        print()
+        print("--- Создание массива ---")
+        print("1. Вручную")
+        print("2. Автоматически")
+        print("3. Назад")
+        ch = input("Выберите пункт: ")
+        if ch == "1":
+            return create_manual(rows, cols)
+        elif ch == "2":
+            return create_auto(rows, cols)
+        elif ch == "3":
+            return old
+        else:
+            print("Нет такого пункта")
+
+def main():
+    rows = 0
+    cols = 0
+    matrix = None
+
+    while True:
+        show_menu()
+        choice = input("Выберите пункт: ")
+        if choice == "1":
+            rows, cols = input_size()
+            matrix = None
+            print("Размер задан:", rows, "x", cols)
+        elif choice == "2":
+            if rows == 0:
+                print("Сначала задайте размер массива (пункт 1)")
+            else:
+                matrix = create_menu(rows, cols, matrix)
+        elif choice == "3":
+            print("Пункт 3 пока не готов")
+        elif choice == "4":
+            print("Пункт 4 пока не готов")
+        elif choice == "5":
+            print("Программа завершена")
+            break
+        else:
+            print("Нет такого пункта, попробуйте ещё раз")
+
+
+main()
