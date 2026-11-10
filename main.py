@@ -80,7 +80,9 @@ def func_b(m):
 
 
 def func_c(m):
-    print("Функция в пока не готова")
+    upper = np.triu(m, k=1)
+    count = np.sum(upper > 0)
+    print("Положительных элементов выше главной диагонали:", count)
 
 
 def func_d(m):
