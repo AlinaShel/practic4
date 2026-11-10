@@ -64,7 +64,11 @@ def print_matrix(m):
 
 
 def func_a(m):
-    print("Функция а пока не готова")
+    idx = np.argwhere(m < 0)
+    if len(idx) == 0:
+        print("Отрицательных элементов нет")
+    for i, j in idx:
+        print("Элемент", m[i, j], "- индексы [" + str(i) + "][" + str(j) + "]")
 
 
 def func_b(m):
