@@ -1,7 +1,9 @@
+"""Практическая работа №4"""
 import numpy as np
 
 
 def show_menu():
+    """Печатает главное меню программы."""
     print()
     print("===== ГЛАВНОЕ МЕНЮ =====")
     print("1. Ввод размера массива")
@@ -12,6 +14,8 @@ def show_menu():
 
 
 def read_int(text):
+    """Запрашивает у пользователя целое число,
+    пока не будет введено корректно."""
     while True:
         s = input(text)
         try:
@@ -21,6 +25,7 @@ def read_int(text):
 
 
 def input_size():
+    """Запрашивает у пользователя размеры массива (строки и столбцы)."""
     while True:
         r = read_int("Количество строк (высота): ")
         c = read_int("Количество столбцов (ширина): ")
@@ -30,6 +35,7 @@ def input_size():
 
 
 def create_manual(rows, cols):
+    """Создаёт массив заданного размера, заполняя его вручную с клавиатуры."""
     m = np.zeros((rows, cols), dtype=int)
     for i in range(rows):
         for j in range(cols):
@@ -38,17 +44,20 @@ def create_manual(rows, cols):
 
 
 def create_auto(rows, cols):
+    """Создаёт массив заданного размера со случайными целыми числами
+    от 0 до 100."""
     return np.random.randint(0, 101, size=(rows, cols))
 
 
 def create_menu(rows, cols, old):
+    """Меню создания массива: вручную, автоматически или отмена."""
     while True:
         print()
         print("--- Создание массива ---")
         print("1. Вручную")
         print("2. Автоматически")
         print("3. Назад")
-        ch = input("Выберите пункт: ").strip
+        ch = input("Выберите пункт: ").strip()
         if ch == "1":
             return create_manual(rows, cols)
         elif ch == "2":
@@ -60,10 +69,12 @@ def create_menu(rows, cols, old):
 
 
 def print_matrix(m):
+    """Печатает массив в консоль."""
     print(m)
 
 
 def func_a(m):
+    """Пункт «а»: находит и печатает индексы всех отрицательных элементов."""
     idx = np.argwhere(m < 0)
     if len(idx) == 0:
         print("Отрицательных элементов нет")
@@ -72,6 +83,7 @@ def func_a(m):
 
 
 def func_b(m):
+    """Пункт «б»: находит и печатает все элементы, кратные 5, и их индексы."""
     idx = np.argwhere(m % 5 == 0)
     if len(idx) == 0:
         print("Элементов, кратных 5, нет")
@@ -80,18 +92,22 @@ def func_b(m):
 
 
 def func_c(m):
+    """Пункт «в»: считает количество положительных элементов
+    выше главной диагонали."""
     upper = np.triu(m, k=1)
     count = np.sum(upper > 0)
     print("Положительных элементов выше главной диагонали:", count)
 
 
 def func_d(m):
-    m2 = m.copy()
-    m2[:, [0, -1]] = m2[:, [-1, 0]]
-    return m2
+    """Пункт «г»: меняет местами первый и последний столбцы массива."""
+    m[:, [0, -1]] = m[:, [-1, 0]]
+    print("Массив после перестановки столбцов:")
+    print_matrix(m)
 
 
 def func_e(m):
+    """Пункт «д»: сумма положительных элементов в строках без нулей."""
     mask = np.all(m != 0, axis=1)
     if not mask.any():
         print("Нет строк без нулей")
@@ -101,6 +117,7 @@ def func_e(m):
 
 
 def functions_menu(m):
+    """Меню выбора одной из функций а–д для работы с массивом."""
     while True:
         print()
         print("--- Функции ---")
@@ -128,13 +145,14 @@ def functions_menu(m):
 
 
 def main():
+    """Запускает главный цикл программы и хранит её состояние."""
     rows = 0
     cols = 0
     matrix = None
 
     while True:
         show_menu()
-        choice = input("Выберите пункт: ").strip
+        choice = input("Выберите пункт: ").strip()
         if choice == "1":
             rows, cols = input_size()
             matrix = None
