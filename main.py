@@ -72,7 +72,11 @@ def func_a(m):
 
 
 def func_b(m):
-    print("Функция б пока не готова")
+    idx = np.argwhere(m % 5 == 0)
+    if len(idx) == 0:
+        print("Элементов, кратных 5, нет")
+    for i, j in idx:
+        print("Элемент", m[i, j], "- индексы [" + str(i) + "][" + str(j) + "]")
 
 
 def func_c(m):
