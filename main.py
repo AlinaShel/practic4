@@ -57,66 +57,68 @@ def create_menu(rows, cols, old):
         print("1. Вручную")
         print("2. Автоматически")
         print("3. Назад")
-        ch = input("Выберите пункт: ").strip()
-        if ch == "1":
+        user_choice = input("Выберите пункт: ").strip()
+        if user_choice == "1":
             return create_manual(rows, cols)
-        elif ch == "2":
+        elif user_choice == "2":
             return create_auto(rows, cols)
-        elif ch == "3":
+        elif user_choice == "3":
             return old
         else:
             print("Нет такого пункта")
 
 
-def print_matrix(m):
+def print_matrix(matrix):
     """Печатает массив в консоль."""
-    print(m)
+    print(matrix)
 
 
-def func_a(m):
+def find_negative_elements(matrix):
     """Пункт «а»: находит и печатает индексы всех отрицательных элементов."""
-    idx = np.argwhere(m < 0)
+    idx = np.argwhere(matrix < 0)
     if len(idx) == 0:
         print("Отрицательных элементов нет")
     for i, j in idx:
-        print("Элемент", m[i, j], "- индексы [" + str(i) + "][" + str(j) + "]")
+        print("Элемент", matrix[i, j],
+              "- индексы [" + str(i) + "][" + str(j) + "]")
 
 
-def func_b(m):
+def find_divisible_by_five(matrix):
     """Пункт «б»: находит и печатает все элементы, кратные 5, и их индексы."""
-    idx = np.argwhere(m % 5 == 0)
+    idx = np.argwhere(matrix % 5 == 0)
     if len(idx) == 0:
         print("Элементов, кратных 5, нет")
     for i, j in idx:
-        print("Элемент", m[i, j], "- индексы [" + str(i) + "][" + str(j) + "]")
+        print("Элемент", matrix[i, j],
+              "- индексы [" + str(i) + "][" + str(j) + "]")
 
 
-def func_c(m):
+def count_positive_elements(matrix):
     """Пункт «в»: считает количество положительных элементов
     выше главной диагонали."""
-    upper = np.triu(m, k=1)
+    upper = np.triu(matrix, k=1)
     count = np.sum(upper > 0)
     print("Положительных элементов выше главной диагонали:", count)
 
 
-def func_d(m):
+def change_first_and_last_colomn(matrix):
     """Пункт «г»: меняет местами первый и последний столбцы массива."""
-    m[:, [0, -1]] = m[:, [-1, 0]]
+    matrix[:, [0, -1]] = matrix[:, [-1, 0]]
     print("Массив после перестановки столбцов:")
-    print_matrix(m)
+    print_matrix(matrix)
 
 
-def func_e(m):
+def sum_positive_elements(matrix):
     """Пункт «д»: сумма положительных элементов в строках без нулей."""
-    mask = np.all(m != 0, axis=1)
+    mask = np.all(matrix != 0, axis=1)
     if not mask.any():
         print("Нет строк без нулей")
         return
-    good = m[mask]
+    good = matrix[mask]
     print("Сумма положительных элементов:", int(good[good > 0].sum()))
 
 
-def functions_menu(m):
+def functions_menu(matrix):
     """Меню выбора одной из функций а–д для работы с массивом."""
     while True:
         print()
@@ -127,18 +129,18 @@ def functions_menu(m):
         print("г. Поменять местами первый и последний столбец")
         print("д. Сумма положительных элементов в строках без нулей")
         print("е. Назад")
-        ch = input("Выберите пункт (буква или цифра 1-6): ")
-        if ch == "а" or ch == "1":
-            func_a(m)
-        elif ch == "б" or ch == "2":
-            func_b(m)
-        elif ch == "в" or ch == "3":
-            func_c(m)
-        elif ch == "г" or ch == "4":
-            func_d(m)
-        elif ch == "д" or ch == "5":
-            func_e(m)
-        elif ch == "е" or ch == "6":
+        user_choice = input("Выберите пункт (буква или цифра 1-6): ")
+        if user_choice == "а" or user_choice == "1":
+            find_negative_elements(matrix)
+        elif user_choice == "б" or user_choice == "2":
+            find_divisible_by_five(matrix)
+        elif user_choice == "в" or user_choice == "3":
+            count_positive_elements(matrix)
+        elif user_choice == "г" or user_choice == "4":
+            change_first_and_last_colomn(matrix)
+        elif user_choice == "д" or user_choice == "5":
+            sum_positive_elements(matrix)
+        elif user_choice == "е" or user_choice == "6":
             return
         else:
             print("Нет такого пункта")
