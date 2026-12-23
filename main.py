@@ -46,7 +46,7 @@ def create_manual(rows, cols):
 def create_auto(rows, cols):
     """Создаёт массив заданного размера со случайными целыми числами
     от 0 до 100."""
-    return np.random.randint(0, 101, size=(rows, cols))
+    return np.random.randint(0, 101, size=(rows, cols), dtype=int)
 
 
 def create_menu(rows, cols, old):
@@ -103,9 +103,14 @@ def count_positive_elements(matrix):
 
 def change_first_and_last_colomn(matrix):
     """Пункт «г»: меняет местами первый и последний столбцы массива."""
-    matrix[:, [0, -1]] = matrix[:, [-1, 0]]
+    if matrix.shape[1] < 2:
+        print("В массиве меньше двух столбцов — перестановка не имеет смысла")
+        return matrix
+    new_matrix = matrix.copy()
+    new_matrix[:, [0, -1]] = new_matrix[:, [-1, 0]]
     print("Массив после перестановки столбцов:")
-    print_matrix(matrix)
+    print_matrix(new_matrix)
+    return new_matrix
 
 
 def sum_positive_elements(matrix):
@@ -129,7 +134,7 @@ def functions_menu(matrix):
         print("г. Поменять местами первый и последний столбец")
         print("д. Сумма положительных элементов в строках без нулей")
         print("е. Назад")
-        user_choice = input("Выберите пункт (буква или цифра 1-6): ")
+        user_choice = input("Выберите пункт (буква или цифра 1-6): ").strip()
         if user_choice == "а" or user_choice == "1":
             find_negative_elements(matrix)
         elif user_choice == "б" or user_choice == "2":
@@ -137,7 +142,7 @@ def functions_menu(matrix):
         elif user_choice == "в" or user_choice == "3":
             count_positive_elements(matrix)
         elif user_choice == "г" or user_choice == "4":
-            change_first_and_last_colomn(matrix)
+            matrix = change_first_and_last_colomn(matrix)
         elif user_choice == "д" or user_choice == "5":
             sum_positive_elements(matrix)
         elif user_choice == "е" or user_choice == "6":
