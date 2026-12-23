@@ -39,7 +39,7 @@ def create_manual(rows, cols):
     m = np.zeros((rows, cols), dtype=int)
     for i in range(rows):
         for j in range(cols):
-            m[i, j] = read_int("Элемент [" + str(i) + "][" + str(j) + "]: ")
+            m[i, j] = read_int(f"Элемент [{i}][{j}]: ")
     return m
 
 
@@ -79,8 +79,7 @@ def find_negative_elements(matrix):
     if len(idx) == 0:
         print("Отрицательных элементов нет")
     for i, j in idx:
-        print("Элемент", matrix[i, j],
-              "- индексы [" + str(i) + "][" + str(j) + "]")
+        print(f"Элемент {matrix[i, j]} - индексы [{i}][{j}]")
 
 
 def find_divisible_by_five(matrix):
@@ -89,8 +88,7 @@ def find_divisible_by_five(matrix):
     if len(idx) == 0:
         print("Элементов, кратных 5, нет")
     for i, j in idx:
-        print("Элемент", matrix[i, j],
-              "- индексы [" + str(i) + "][" + str(j) + "]")
+        print(f"Элемент {matrix[i, j]} - индексы [{i}][{j}]")
 
 
 def count_positive_elements(matrix):
@@ -106,11 +104,9 @@ def change_first_and_last_colomn(matrix):
     if matrix.shape[1] < 2:
         print("В массиве меньше двух столбцов — перестановка не имеет смысла")
         return matrix
-    new_matrix = matrix.copy()
-    new_matrix[:, [0, -1]] = new_matrix[:, [-1, 0]]
+    matrix[:, [0, -1]] = matrix[:, [-1, 0]]
     print("Массив после перестановки столбцов:")
-    print_matrix(new_matrix)
-    return new_matrix
+    print_matrix(matrix)
 
 
 def sum_positive_elements(matrix):
@@ -135,6 +131,7 @@ def functions_menu(matrix):
         print("д. Сумма положительных элементов в строках без нулей")
         print("е. Назад")
         user_choice = input("Выберите пункт (буква или цифра 1-6): ").strip()
+        user_choice = user_choice.lower()
         if user_choice == "а" or user_choice == "1":
             find_negative_elements(matrix)
         elif user_choice == "б" or user_choice == "2":
